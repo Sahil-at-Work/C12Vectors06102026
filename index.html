@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadguru Science Classes - Vectors Performance Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white shadow-xl py-8 px-6 border-b border-indigo-500/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span> Official Performance Ledger
+                </span>
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">Sadguru Science Classes</h1>
+                <p class="text-indigo-200 mt-1 font-medium text-sm md:text-base">Class XII &bull; Senior Secondary Division</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 backdrop-blur-md px-6 py-4 rounded-2xl text-right md:min-w-[320px] shadow-inner">
+                <div class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-1">Assessment Matrix</div>
+                <div class="text-base font-bold text-white">Subject: Mathematics</div>
+                <div class="text-sm text-slate-300 font-medium">Topic: Mock Test on Vectors</div>
+                <div class="text-xs text-indigo-300/90 mt-1">Maximum Scale Score: <span class="text-amber-400 font-bold">15.0</span></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-8 space-y-8">
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between transition-all hover:shadow-md">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Class Average</p>
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-1">0.7 <span class="text-xs font-medium text-slate-400">/ 15</span></h3>
+                    <p class="text-xs text-slate-500 mt-2">Overall cohort batch mean score</p>
+                </div>
+                <div class="p-3.5 bg-indigo-50 rounded-xl text-indigo-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between transition-all hover:shadow-md">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Highest Score</p>
+                    <h3 class="text-3xl font-extrabold text-emerald-600 mt-1">12 <span class="text-xs font-medium text-slate-400">/ 15</span></h3>
+                    <p class="text-xs text-slate-500 mt-2">Topper Rank: Chintan</p>
+                </div>
+                <div class="p-3.5 bg-emerald-50 rounded-xl text-emerald-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between transition-all hover:shadow-md">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Evaluated</p>
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-1">33 <span class="text-xs font-medium text-slate-400">Pupils</span></h3>
+                    <p class="text-xs text-slate-500 mt-2">Active student roster strength</p>
+                </div>
+                <div class="p-3.5 bg-sky-50 rounded-xl text-sky-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between transition-all hover:shadow-md">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Positive Scores</p>
+                    <h3 class="text-3xl font-extrabold text-indigo-600 mt-1">22 <span class="text-xs font-medium text-slate-400">/ 33</span></h3>
+                    <p class="text-xs text-slate-500 mt-2">66.7% of batch scored &gt; 0</p>
+                </div>
+                <div class="p-3.5 bg-purple-50 rounded-xl text-purple-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-linear-to-b from-white to-slate-50/40">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Master Grade Book Ledger</h3>
+                    <p class="text-xs text-slate-500">Comprehensive searchable index of all performance records</p>
+                </div>
+                <div class="flex gap-2 max-w-sm w-full">
+                    <input type="text" id="ledgerSearch" oninput="filterLedger()" placeholder="Quick filter name or status..." 
+                           class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-hidden">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200">
+                            <th class="py-3 px-5 text-center w-16">Rank</th>
+                            <th class="py-3 px-5">Student Name</th>
+                            <th class="py-3 px-5 text-center">Marks Obtained (Out of 15)</th>
+                            <th class="py-3 px-5 text-center">Percentile Position</th>
+                            <th class="py-3 px-5 text-center">Academic Standing</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledgerBody" class="divide-y divide-slate-100">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 bg-linear-to-b from-white to-slate-50/50">
+            <div class="max-w-2xl mx-auto text-center mb-6">
+                <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Student Score Card Lookup</h2>
+                <p class="text-slate-500 text-sm mt-1">Type your name below to instantly view your verified score, rank, percentile distribution, and personalized vector-concept feedback.</p>
+                <div class="mt-4 relative max-w-md mx-auto">
+                    <input type="text" id="studentSearch" oninput="lookupStudent()" placeholder="Search student name (e.g., Chintan, Shreyas, Ria)..." 
+                           class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl shadow-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition-all">
+                    <div class="absolute left-4 top-3.5 text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lookupCard" class="hidden max-w-xl mx-auto bg-white border border-slate-200/80 rounded-2xl shadow-lg overflow-hidden transition-all duration-300 transform scale-95 opacity-0">
+                <div class="bg-indigo-900 text-white px-6 py-4 flex justify-between items-center">
+                    <div>
+                        <h4 id="cardName" class="text-lg font-bold">Student Name</h4>
+                        <p class="text-xs text-indigo-200 mt-0.5">Sadguru Certified Score Report</p>
+                    </div>
+                    <span id="cardBadge" class="text-xs px-2.5 py-1 rounded-full font-semibold bg-white text-slate-900 shadow-sm">Badge</span>
+                </div>
+                <div class="p-6 grid grid-cols-3 gap-4 text-center border-b border-slate-100 bg-slate-50/50">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Marks Secured</span>
+                        <span id="cardMarks" class="text-2xl font-extrabold text-slate-900 block mt-1">0 / 15</span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Batch Rank</span>
+                        <span id="cardRank" class="text-2xl font-extrabold text-indigo-600 block mt-1">#1</span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Percentile</span>
+                        <span id="cardPercentile" class="text-2xl font-extrabold text-slate-900 block mt-1">0%</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Vector Analysis & Guidance</h5>
+                    <p id="cardFeedback" class="text-xs text-slate-600 leading-relaxed">Feedback goes here...</p>
+                </div>
+            </div>
+
+            <div id="lookupPlaceholder" class="text-center py-6 text-slate-400 text-xs italic">
+                Enter name to activate dynamic report view.
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="mb-4">
+                    <h3 class="text-base font-bold text-slate-900">Leaderboard Curve (Top 10 High Performers)</h3>
+                    <p class="text-xs text-slate-500">Highest scores logged on Vectors vector-space test</p>
+                </div>
+                <div class="relative h-[280px]">
+                    <canvas id="topPerformersChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Cohort Score Segments</h3>
+                    <p class="text-xs text-slate-500">Breakdown of positive, baseline, and critical review students</p>
+                </div>
+                <div class="relative h-[250px] my-auto">
+                    <canvas id="segmentsChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 lg:col-span-2">
+                <div class="mb-4">
+                    <h3 class="text-base font-bold text-slate-900">Entire Roster Score Distribution Spectrum</h3>
+                    <p class="text-xs text-slate-500">Rank ordered curve illustrating scaling across negative marking profiles</p>
+                </div>
+                <div class="relative h-[260px]">
+                    <canvas id="fullCurveChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 px-4 mt-12 text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto space-y-1">
+            <p>&copy; 2026 Sadguru Science Classes. All Academic Rights Reserved.</p>
+            <p class="text-slate-500">Formulated and rendered for Mathematics Senior Batch Division &bull; Assessment: Vectors</p>
+        </div>
+    </footer>
+
+    <script>
+        // Formatted Master Dataset Injection
+        const studentDataset = [
+  { "name": "Chintan", "marks": 12, "rank": 1, "percentile": 97.0, "status": "Elite Master", "status_class": "bg-emerald-100 text-emerald-800" },
+  { "name": "Abhishwet", "marks": 5, "rank": 2, "percentile": 90.9, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Shreyas Apte", "marks": 5, "rank": 2, "percentile": 90.9, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Om", "marks": 4, "rank": 4, "percentile": 75.8, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Purva", "marks": 4, "rank": 4, "percentile": 75.8, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Ria", "marks": 4, "rank": 4, "percentile": 75.8, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Sakshem Palkar", "marks": 4, "rank": 4, "percentile": 75.8, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Vaishnavi", "marks": 4, "rank": 4, "percentile": 75.8, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Sarthak Pawar", "marks": 3, "rank": 9, "percentile": 72.7, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Anthony", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Aryan (2)", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Aryan Sawant", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Prathemesh", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Sahil", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Sairaj", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Saish", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Sarthak Kharat", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Sarvesh", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Shreyas", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Tanmay", "marks": 2, "rank": 10, "percentile": 33.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Aarushi", "marks": 1, "rank": 21, "percentile": 27.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Mayank", "marks": 1, "rank": 21, "percentile": 27.3, "status": "Secured Positive", "status_class": "bg-blue-100 text-blue-800" },
+  { "name": "Abhishek", "marks": 0, "rank": 23, "percentile": 15.2, "status": "Neutral Baseline", "status_class": "bg-amber-100 text-amber-800" },
+  { "name": "Harshit Wade", "marks": 0, "rank": 23, "percentile": 15.2, "status": "Neutral Baseline", "status_class": "bg-amber-100 text-amber-800" },
+  { "name": "Prathemesh Lokhande", "marks": 0, "rank": 23, "percentile": 15.2, "status": "Neutral Baseline", "status_class": "bg-amber-100 text-amber-800" },
+  { "name": "Prathemesh Pawar", "marks": 0, "rank": 23, "percentile": 15.2, "status": "Neutral Baseline", "status_class": "bg-amber-100 text-amber-800" },
+  { "name": "Aryan", "marks": -1, "rank": 27, "percentile": 12.1, "status": "Needs Review", "status_class": "bg-rose-100 text-rose-800" },
+  { "name": "Pranav", "marks": -2, "rank": 28, "percentile": 9.1, "status": "Needs Review", "status_class": "bg-rose-100 text-rose-800" },
+  { "name": "Soham", "marks": -3, "rank": 29, "percentile": 6.1, "status": "Needs Review", "status_class": "bg-rose-100 text-rose-800" },
+  { "name": "Harsh Sawant", "marks": -5, "rank": 30, "percentile": 3.0, "status": "Needs Review", "status_class": "bg-rose-100 text-rose-800" },
+  { "name": "Shreyas Kopte", "marks": -5, "rank": 30, "percentile": 3.0, "status": "Needs Review", "status_class": "bg-rose-100 text-rose-800" },
+  { "name": "Ayush", "marks": -15, "rank": 32, "percentile": 0.0, "status": "Needs Review", "status_class": "bg-rose-100 text-rose-800" },
+  { "name": "Dhamne", "marks": -15, "rank": 32, "percentile": 0.0, "status": "Needs Review", "status_class": "bg-rose-100 text-rose-800" }
+];
+
+        // Populate Table on load
+        function renderMasterLedger(data) {
+            const tbody = document.getElementById('ledgerBody');
+            tbody.innerHTML = '';
+            
+            data.forEach(student => {
+                const row = document.createElement('tr');
+                row.className = "hover:bg-slate-50/80 transition-colors";
+                row.innerHTML = `
+                    <td class="py-3.5 px-5 font-bold text-center text-slate-500">#${student.rank}</td>
+                    <td class="py-3.5 px-5 font-semibold text-slate-900">${student.name}</td>
+                    <td class="py-3.5 px-5 font-bold text-center ${student.marks < 0 ? 'text-rose-600' : student.marks === 0 ? 'text-amber-600' : 'text-slate-800'}">
+                        ${student.marks}
+                    </td>
+                    <td class="py-3.5 px-5 text-center text-slate-600">${student.percentile}%</td>
+                    <td class="py-3.5 px-5 text-center">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase ${student.status_class}">
+                            ${student.status}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filter the complete Grade Ledger Table
+        function filterLedger() {
+            const q = document.getElementById('ledgerSearch').value.toLowerCase();
+            const filtered = studentDataset.filter(s => 
+                s.name.toLowerCase().includes(q) || 
+                s.status.toLowerCase().includes(q)
+            );
+            renderMasterLedger(filtered);
+        }
+
+        // Student report card lookup input handling
+        function lookupStudent() {
+            const query = document.getElementById('studentSearch').value.trim().toLowerCase();
+            const card = document.getElementById('lookupCard');
+            const placeholder = document.getElementById('lookupPlaceholder');
+            
+            if (!query) {
+                card.classList.add('hidden', 'opacity-0', 'scale-95');
+                placeholder.classList.remove('hidden');
+                return;
+            }
+
+            const student = studentDataset.find(s => s.name.toLowerCase() === query);
+
+            if (student) {
+                placeholder.classList.add('hidden');
+                card.classList.remove('hidden');
+                setTimeout(() => {
+                    card.classList.remove('opacity-0', 'scale-95');
+                }, 20);
+
+                document.getElementById('cardName').innerText = student.name;
+                document.getElementById('cardMarks').innerText = `${student.marks} / 15`;
+                document.getElementById('cardRank').innerText = `#${student.rank}`;
+                document.getElementById('cardPercentile').innerText = `${student.percentile}%`;
+                
+                const badge = document.getElementById('cardBadge');
+                badge.innerText = student.status;
+                badge.className = `text-xs px-2.5 py-1 rounded-full font-bold shadow-xs ${student.status_class}`;
+
+                // Context-aware Vector Analysis text
+                let feedback = "";
+                if (student.marks >= 10) {
+                    feedback = `Outstanding vector-space comprehension! Demonstrated excellent proficiency in dot products, cross products, and linear dependent systems. Maintain this exceptional standard for the upcoming boards.`;
+                } else if (student.marks >= 4) {
+                    feedback = `Commendable core performance. Shows solid familiarity with standard geometric interpretations. To reach the top tier, optimize precision and eliminate careless execution errors.`;
+                } else if (student.marks >= 0) {
+                    feedback = `Safe positive zone but demands reinforcement. Basic framework is understood, but advanced application problems on collinearity and vector triple products need intensive practice.`;
+                } else if (student.marks >= -5) {
+                    feedback = `Critical Alert: Score heavily affected by negative marking penalties. Indicates conceptual ambiguity or guesswork in scalar projections. Urgent revision of vector formulas recommended.`;
+                } else {
+                    feedback = `Immediate Academic Support Required: Performance reflects substantial conceptual gaps in vector geometry. Please arrange a dedicated feedback session with the faculty to rebuild foundations.`;
+                }
+                document.getElementById('cardFeedback').innerText = feedback;
+            } else {
+                card.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => card.classList.add('hidden'), 200);
+                placeholder.classList.remove('hidden');
+                placeholder.innerText = "No exact match found. Please type the formal name entirely.";
+            }
+        }
+
+        // Initialize Charts and Logic
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMasterLedger(studentDataset);
+
+            // Chart 1: Top 10 Performers Bar Chart
+            const top10 = [...studentDataset].slice(0, 10);
+            new Chart(document.getElementById('topPerformersChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: top10.map(s => s.name),
+                    datasets: [{
+                        label: 'Marks Obtained',
+                        data: top10.map(s => s.marks),
+                        backgroundColor: 'rgba(79, 70, 229, 0.85)',
+                        borderColor: 'rgb(79, 70, 229)',
+                        borderWidth: 1.5,
+                        borderRadius: 6,
+                        barPercentage: 0.65
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 15,
+                            grid: { color: '#f1f5f9' },
+                            title: { display: true, text: 'Marks Scale', font: { weight: 'bold', size: 10 } }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Segments Doughnut Chart
+            new Chart(document.getElementById('segmentsChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Elite Master (≥10)', 'Secured Positive (1-9)', 'Neutral Baseline (0)', 'Needs Review (<0)'],
+                    datasets: [{
+                        data: [
+                            studentDataset.filter(s => s.marks >= 10).length,
+                            studentDataset.filter(s => s.marks > 0 && s.marks < 10).length,
+                            studentDataset.filter(s => s.marks === 0).length,
+                            studentDataset.filter(s => s.marks < 0).length
+                        ],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.85)',
+                            'rgba(59, 130, 246, 0.85)',
+                            'rgba(245, 158, 11, 0.85)',
+                            'rgba(239, 68, 68, 0.85)'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { boxWidth: 12, font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Full Curve Line Chart
+            const sortedByRank = [...studentDataset].reverse();
+            new Chart(document.getElementById('fullCurveChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: sortedByRank.map(s => s.name),
+                    datasets: [{
+                        label: 'Score Profile',
+                        data: sortedByRank.map(s => s.marks),
+                        borderColor: 'rgb(99, 102, 241)',
+                        backgroundColor: 'rgba(99, 102, 241, 0.06)',
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 3,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            title: { display: true, text: 'Marks Scale', font: { weight: 'bold', size: 10 } }
+                        },
+                        x: {
+                            ticks: { autoSkip: false, maxRotation: 45, minRotation: 45, font: { size: 9 } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
